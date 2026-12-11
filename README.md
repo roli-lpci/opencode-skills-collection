@@ -151,6 +151,25 @@ For OpenCode V1 (>= 1.18.29), use the `plugin` key instead (older V1 releases ex
 That's it. OpenCode will automatically download the npm package on next startup via Bun — no manual `npm install`
 needed.
 
+### Install one skill from a GitHub release in OpenCode V1
+
+If the npm release is unavailable or you only need one skill, use a GitHub CLI version that includes `gh skill install`.
+Run these commands from your project's Git root. Choose an absolute path outside the project for the release checkout.
+
+```sh
+collection=/absolute/path/to/opencode-skills-collection-v5.0.1
+git clone --depth 1 --branch v5.0.1 https://github.com/FrancoStino/opencode-skills-collection.git "$collection" &&
+  test "$(git -C "$collection" rev-parse HEAD)" = 3d5e9617080baa973316b1982b5e18ae94841a3d &&
+  gh skill install "$collection/bundled-skills/little-canary" little-canary \
+    --from-local --agent opencode --scope project
+```
+
+This example copies `little-canary` and its license into `.agents/skills/little-canary/`. From the same Git root, run
+`opencode debug skill --pure` and look for `little-canary`. To install a different skill, choose one with a
+`bundled-skills/<id>/SKILL.md` file and review its folder and supporting files. Then replace `little-canary` in both
+the source path and the skill-name argument. This method requires no plugin configuration or build. Follow the
+selected skill's instructions for any required tools.
+
 ---
 
 ## Usage
